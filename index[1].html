@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Pill Guardian | Medication Support</title>
+<style>
+:root{--navy:#102a43;--teal:#087f8c;--mint:#dff6f1;--ink:#243b53;--muted:#627d98;--paper:#f5fafb;--white:#fff;--gold:#f2b84b;--red:#c94c4c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:10;box-shadow:0 4px 18px #102a4322}
+.nav{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{font-size:1.15rem;font-weight:800;letter-spacing:.2px}.brand span{color:#74d9cb}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button{border:0;background:transparent;color:#dcebf2;padding:9px 12px;border-radius:9px;font-weight:700;cursor:pointer}nav button:hover,nav button.active{background:#ffffff20;color:white}
+main{max-width:1120px;margin:auto;padding:28px 22px 60px}.page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center;padding:36px 0 26px}
+.eyebrow{color:var(--teal);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:.78rem}
+h1{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.08;color:var(--navy);margin:12px 0 16px}
+h2{color:var(--navy);font-size:2rem;line-height:1.2;margin:8px 0 14px}h3{color:var(--navy);margin:0 0 8px}
+p{margin:8px 0 14px}.lead{font-size:1.12rem;color:#486581;max-width:680px}
+.btn{border:0;border-radius:11px;padding:12px 18px;background:var(--teal);color:white;font-weight:800;cursor:pointer;display:inline-block;text-decoration:none;margin:7px 7px 0 0}.btn:hover{filter:brightness(.92)}.btn.secondary{background:#e2f4f1;color:var(--teal)}.btn.dark{background:var(--navy)}
+.device-wrap{background:linear-gradient(145deg,#dff6f1,#eaf2fb);border-radius:28px;padding:28px;min-height:280px;display:grid;place-items:center}
+.device{width:min(260px,100%);background:#fff;border:7px solid #d7e4eb;border-radius:26px;padding:22px;box-shadow:0 18px 35px #102a4322;text-align:center}
+.pill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}.pill{height:44px;border-radius:10px;background:#d9f1ed;border:1px solid #9bd7cd;display:grid;place-items:center;color:var(--teal);font-size:1.25rem}
+.section-head{margin:30px 0 18px}.section-head p{color:var(--muted);max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid.two{grid-template-columns:repeat(2,1fr)}
+.card{background:white;border:1px solid #e2edf0;border-radius:17px;padding:20px;box-shadow:0 7px 22px #102a4309}
+.icon{width:42px;height:42px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:1.3rem;margin-bottom:12px}
+.tag{display:inline-block;padding:5px 10px;border-radius:20px;background:#e6f5f2;color:#087f8c;font-size:.78rem;font-weight:800;margin:3px}
+.callout{background:var(--navy);color:white;border-radius:20px;padding:24px;margin:24px 0}.callout h2,.callout h3{color:white}.callout p{color:#dcebf2}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:20px 0}.step{background:white;border:1px solid #dce9ed;border-radius:14px;padding:15px;text-align:center}.step b{display:block;color:var(--teal);font-size:1.15rem;margin-bottom:6px}
+.diagram{background:white;border:1px dashed #9bc9c7;border-radius:18px;padding:22px;text-align:center}.diagram .node{display:inline-block;background:#e6f5f2;border:1px solid #a8d9d2;border-radius:12px;padding:12px 16px;margin:7px;font-weight:700;color:var(--navy)}.arrow{color:var(--teal);font-size:1.4rem;font-weight:bold}
+.dashboard{background:#f8fbfc;border:1px solid #dce9ed;border-radius:18px;padding:20px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.stat{background:white;border-radius:13px;padding:14px;text-align:center}.stat strong{display:block;font-size:1.8rem;color:var(--navy)}.status{font-weight:800;color:var(--teal)}.status.warn{color:var(--red)}
+table{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden}th,td{text-align:left;padding:12px;border-bottom:1px solid #e5eef1}th{background:#eaf5f4;color:var(--navy)}
+.note{font-size:.9rem;color:var(--muted)}footer{background:#e8f2f4;text-align:center;padding:22px;color:#486581}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.grid,.grid.two{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.nav{justify-content:center}nav{justify-content:center}.stats{grid-template-columns:1fr 1fr}main{padding:20px 15px 45px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">💊 Smart <span>Pill Guardian</span></div>
+<nav aria-label="Main navigation">
+<button class="active" data-page="home">Home</button><button data-page="about">About</button><button data-page="technology">Technology &amp; Design</button><button data-page="how">How It Works</button>
+</nav></div></header>
+<main>
+<section class="page active" id="home">
+<div class="hero"><div><div class="eyebrow">A simple IoT healthcare concept</div><h1>Helping people keep track of their medication.</h1>
+<p class="lead">Smart Pill Guardian is a smart pill box concept that monitors pill compartment activity and can send a reminder or alert when a scheduled dose may have been missed.</p>
+<button class="btn" data-go="about">Explore the project →</button><button class="btn secondary" data-go="how">See how it works</button>
+<p class="note">A student IoT prototype concept. It does not replace medical advice or confirm that medicine has been swallowed.</p></div>
+<div class="device-wrap"><div class="device"><div style="font-weight:800;color:#102a43">SMART PILL BOX</div><div class="pill-grid"><div class="pill">＋</div><div class="pill">＋</div><div class="pill">＋</div><div class="pill">＋</div><div class="pill">＋</div><div class="pill">＋</div></div><span class="tag">ESP32 connected</span><p class="note">Concept illustration</p></div></div></div>
+<div class="section-head"><h2>Why is this useful?</h2><p>Some people may forget a dose or have difficulty keeping a consistent medication routine. Family members may also want a simple way to check whether the pill box was used.</p></div>
+<div class="grid"><article class="card"><div class="icon">⏰</div><h3>Missed-dose awareness</h3><p>Checks the activity of the pill compartment around a planned medication time.</p></article><article class="card"><div class="icon">📱</div><h3>Phone notifications</h3><p>Can send an alert to a family member through an internet-connected service.</p></article><article class="card"><div class="icon">📋</div><h3>Activity history</h3><p>Keeps a simple record of detected compartment activity for later review.</p></article></div>
+<div class="callout"><h2>Our main idea</h2><p>Use sensors and an ESP32 microcontroller to monitor the pill box, connect it to the internet, and share useful status updates with a family member.</p><button class="btn secondary" data-go="technology">View the components →</button></div>
+</section>
+<section class="page" id="about">
+<div class="section-head"><div class="eyebrow">Page 2 · Project overview</div><h2>About Smart Pill Guardian</h2><p>A connected pill box designed to support medication routines and help caregivers stay informed.</p></div>
+<div class="grid two"><article class="card"><h3>Problem statement</h3><p>People who take medication regularly may forget a scheduled dose. Family members or caregivers may not know whether the pill box has been accessed, especially when they are not nearby.</p></article><article class="card"><h3>Target users</h3><p>Older adults, people who take regular medication, people who need help managing a routine, and family members or caregivers who support them.</p></article><article class="card"><h3>Proposed solution</h3><p>Build a smart pill box that uses a lid sensor and a weight sensor to detect compartment activity. An ESP32 processes the sensor readings and sends status information through Wi-Fi.</p></article><article class="card"><h3>Expected output</h3><p>A simple status such as “activity detected” or “possible missed dose”, a phone alert for a caregiver, and a record of detected activity.</p></article></div>
+<div class="section-head"><h2>Expected benefits</h2></div>
+<div class="grid"><article class="card"><div class="icon">🔔</div><h3>Timely awareness</h3><p>Helps users and caregivers notice when a scheduled dose may need attention.</p></article><article class="card"><div class="icon">🤝</div><h3>Caregiver support</h3><p>Allows a family member to receive updates without being physically beside the pill box.</p></article><article class="card"><div class="icon">📈</div><h3>Better tracking</h3><p>Provides a history of detected pill-box activity that can be reviewed.</p></article></div>
+<div class="callout"><h3>Important limitation</h3><p>The sensors can detect lid opening and changes in weight. They cannot prove that a person swallowed the medicine. The system is a support tool, not a medical monitoring device.</p></div>
+</section>
+<section class="page" id="technology">
+<div class="section-head"><div class="eyebrow">Page 3 · IoT components</div><h2>Technology &amp; Design</h2><p>The prototype combines sensors, a microcontroller, internet connectivity, and a phone-based interface.</p></div>
+<div class="grid"><article class="card"><div class="icon">🧠</div><h3>ESP32</h3><p>The main microcontroller. It reads sensor data, checks the schedule, and connects to Wi-Fi.</p></article><article class="card"><div class="icon">⚖️</div><h3>Weight sensor</h3><p>Detects a change in the weight of the pill compartment when pills are removed or added.</p></article><article class="card"><div class="icon">🚪</div><h3>Lid sensor</h3><p>Detects when the pill box lid or compartment is opened and closed.</p></article><article class="card"><div class="icon">📶</div><h3>Wi-Fi connection</h3><p>Allows the ESP32 to send information to an online service.</p></article><article class="card"><div class="icon">☁️</div><h3>Cloud service</h3><p>Stores activity records and helps deliver status updates to the phone interface.</p></article><article class="card"><div class="icon">📱</div><h3>Phone interface</h3><p>Shows medication activity and can display a notification to a family member.</p></article></div>
+<div class="section-head"><h2>System design</h2><p>Conceptual connection between the physical pill box and the phone interface.</p></div>
+<div class="diagram"><div class="node">Lid sensor</div><div class="node">Weight sensor</div><div class="arrow">↓ Sensor readings</div><div class="node">ESP32 microcontroller</div><div class="arrow">↓ Wi-Fi / Internet</div><div class="node">Cloud service</div><div class="arrow">↓ Status update / notification</div><div class="node">Family member's phone</div></div>
+<div class="section-head"><h2>Prototype design</h2></div>
+<div class="grid two"><article class="card"><h3>Physical prototype</h3><p>A pill container with separate compartments. A lid sensor is attached to the lid, while a weight sensor is placed under the relevant compartment. The ESP32 is connected to the sensors.</p><span class="tag">Pill box</span><span class="tag">Sensors</span><span class="tag">ESP32</span></article><article class="card"><h3>Digital prototype</h3><p>A simple phone dashboard displays the latest detected activity, possible missed-dose alerts, and a history list. A caregiver can check the status remotely.</p><span class="tag">Dashboard</span><span class="tag">Alerts</span><span class="tag">History</span></article></div>
+</section>
+<section class="page" id="how">
+<div class="section-head"><div class="eyebrow">Page 4 · System workflow</div><h2>How It Works</h2><p>The system follows a simple sequence from detecting pill-box activity to updating the phone interface.</p></div>
+<div class="flow"><div class="step"><b>01</b>Medication time is scheduled.</div><div class="step"><b>02</b>Sensors detect lid and weight changes.</div><div class="step"><b>03</b>ESP32 checks the readings.</div><div class="step"><b>04</b>Wi-Fi sends the status online.</div><div class="step"><b>05</b>Phone receives an update.</div></div>
+<div class="section-head"><h2>Interactive demonstration</h2><p>This is a website simulation only. It does not connect to a real pill box, sensor, cloud database, or phone notification service.</p></div>
+<div class="dashboard"><h3>Caregiver dashboard · Sample data</h3><div class="stats"><div class="stat"><strong id="total">3</strong><span>Scheduled doses</span></div><div class="stat"><strong id="done">2</strong><span>Activity detected</span></div><div class="stat"><strong id="attention">1</strong><span>Needs attention</span></div></div>
+<table><thead><tr><th>Schedule</th><th>Detected activity</th><th>Status</th></tr></thead><tbody><tr><td>Morning</td><td>Yes</td><td class="status">Activity detected</td></tr><tr><td>Afternoon</td><td>Yes</td><td class="status">Activity detected</td></tr><tr><td>Evening</td><td id="eveningActivity">Not yet</td><td id="eveningStatus" class="status warn">Awaiting activity</td></tr></tbody></table>
+<p id="alertText" class="note">Demo status: the evening dose is still awaiting detected pill-box activity.</p>
+<button class="btn" id="missed">Simulate missed dose</button><button class="btn secondary" id="reset">Reset demonstration</button>
+</div>
+<div class="callout"><h3>What happens in a real prototype?</h3><p>If no expected compartment activity is detected within the set time window, the ESP32 can send a “possible missed dose” status through Wi-Fi. The cloud service can then notify a family member's phone and save the event in the activity history.</p></div>
+</section>
+</main>
+<footer>Smart Pill Guardian · IoT Group Project · Concept prototype for educational purposes</footer>
+<script>
+const pages=[...document.querySelectorAll('.page')], navButtons=[...document.querySelectorAll('nav button')];
+function showPage(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+navButtons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+document.getElementById('missed').addEventListener('click',()=>{document.getElementById('done').textContent='2';document.getElementById('attention').textContent='1';document.getElementById('eveningActivity').textContent='No activity detected';const s=document.getElementById('eveningStatus');s.textContent='Possible missed dose';s.classList.add('warn');document.getElementById('alertText').textContent='Demo alert: no expected activity was detected. A caregiver would be notified in a real connected prototype.';});
+document.getElementById('reset').addEventListener('click',()=>{document.getElementById('done').textContent='2';document.getElementById('attention').textContent='1';document.getElementById('eveningActivity').textContent='Not yet';const s=document.getElementById('eveningStatus');s.textContent='Awaiting activity';s.classList.add('warn');document.getElementById('alertText').textContent='Demo status: the evening dose is still awaiting detected pill-box activity.';});
+</script>
+</body></html>
